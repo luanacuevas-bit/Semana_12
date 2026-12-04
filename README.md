@@ -78,14 +78,6 @@ Tabla hash genérica `TablaHash<K, V>` en C++17 con **encadenamiento separado** 
 - Limitaciones: la tabla solo crece (no se reduce al eliminar) y no tiene iteradores. Para una versión más completa se podrían agregar.
 - Se verificó con `-Wall -Wextra` y con `-fsanitize=address,undefined`: sin fugas de memoria ni accesos inválidos.
 
-### Cómo ejecutar
-
-```bash
-cd actividad3
-g++ -std=c++17 -Wall test_hash.cpp -o test_hash
-./test_hash          # en Windows: test_hash.exe
-```
-
 ### Resultado
 
 Pasan los 5 grupos de pruebas (P1–P5) y el programa imprime:
