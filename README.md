@@ -94,6 +94,23 @@ Pasan los 5 grupos de pruebas (P1–P5) y el programa imprime:
 Todos los test pasaron!
 ```
 
+ACTIVIDAD 4 
+
+Comparé el tiempo de búsqueda en una tabla hash (dict de Python) contra una búsqueda binaria sobre una lista ordenada (bisect), que simula un BST. Cada tamaño se repitió 5 veces y se promedió.
+
+Resultados:
+
+n = 1 000: Hash 320.0 ns, BST 39 960.0 ns, ratio 124.88x
+
+n = 5 000: Hash 320.0 ns, BST 880.0 ns, ratio 2.75x
+
+n = 10 000: Hash 700.0 ns, BST 3 480.0 ns, ratio 4.97x
+
+n = 50 000: Hash 1 420.0 ns, BST 4 260.0 ns, ratio 3.00x
+
+n = 100 000: Hash 2 220.0 ns, BST 4 980.0 ns, ratio 2.24x
+
+Conclusión: los resultados confirman la teoría, porque en todos los tamaños el hash fue más rápido que la búsqueda binaria, como se espera de O(1) frente a O(log n). No salió perfecto: en n = 1 000 la búsqueda binaria dio un valor muy alto (39 960 ns), probablemente un error de medición en una de las repeticiones, y el hash no se mantuvo constante, subió de 320 a 2 220 ns al aumentar n. Esto pasa porque se miden tiempos muy pequeños con pocas repeticiones, y factores como la computadora, los programas en segundo plano y la memoria caché afectan los resultados.
 ## Cómo ejecutar
 
 **Python 3.12** (Actividades 1B y 4):
@@ -125,29 +142,4 @@ git add .
 git commit -m "Act 3: implementa insertar y buscar"
 git push -u origin actividad-3
 ```
-ACTIVIDAD 4 
 
-Comparé el tiempo de búsqueda en una tabla hash (dict de Python) contra una búsqueda binaria sobre una lista ordenada (bisect), que simula un BST. Cada tamaño se repitió 5 veces y se promedió.
-
-Resultados:
-
-n = 1 000: Hash 320.0 ns, BST 39 960.0 ns, ratio 124.88x
-
-n = 5 000: Hash 320.0 ns, BST 880.0 ns, ratio 2.75x
-
-n = 10 000: Hash 700.0 ns, BST 3 480.0 ns, ratio 4.97x
-
-n = 50 000: Hash 1 420.0 ns, BST 4 260.0 ns, ratio 3.00x
-
-n = 100 000: Hash 2 220.0 ns, BST 4 980.0 ns, ratio 2.24x
-
-Conclusión: los resultados confirman la teoría, porque en todos los tamaños el hash fue más rápido que la búsqueda binaria, como se espera de O(1) frente a O(log n). No salió perfecto: en n = 1 000 la búsqueda binaria dio un valor muy alto (39 960 ns), probablemente un error de medición en una de las repeticiones, y el hash no se mantuvo constante, subió de 320 a 2 220 ns al aumentar n. Esto pasa porque se miden tiempos muy pequeños con pocas repeticiones, y factores como la computadora, los programas en segundo plano y la memoria caché afectan los resultados.
-
-## Entrega
-
-Según la guía, se sube a la plataforma virtual: (1) la guía resuelta en PDF, (2) `hash.h` con la implementación y (3) `test_hash.cpp` compilado y corrido.
-
-## Referencias
-
-- Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C. (2022). *Introduction to algorithms* (4.ª ed.). MIT Press.
-- Zanabria Gálvez, A. H. (2026). *Guía teórica, Semana 12: Tablas hash* [Material de curso]. SIS210, UNAP.
